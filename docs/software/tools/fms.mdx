@@ -1,84 +1,216 @@
 ---
-title: CheesyArena FMS
-description: Overview of CheesyArena FMS and some simple tips.
-hide_table_of_contents: true
+title: Cheesy Arena (field network)
+description: How we use Cheesy Arena to put robots on the field network, and how to run Shop Time.
 sidebar_position: 10
 ---
 
-import fms_disp from  '@site/static/img/software/tools/fms/fms_disp.jpg'
-import fms_ports from '@site/static/img/software/tools/fms/fms_ports.jpg'
-import fms_setup from '@site/static/img/software/tools/fms/fms_setup.png'
-import fms_start from '@site/static/img/software/tools/fms/fms_start.png'
+import menu from '@site/static/img/software/tools/fms/fms-menu.png';
+import matchPlay from '@site/static/img/software/tools/fms/fms-match-play.png';
+import shopStart from '@site/static/img/software/tools/fms/fms-shop-time-start.png';
+import shopTime from '@site/static/img/software/tools/fms/fms-shop-time.png';
+import network from '@site/static/img/software/tools/fms/fms-network.png';
+import teamList from '@site/static/img/software/tools/fms/fms-team-list.png';
 
-# CheesyArena FMS
-The CheesyArena FMS (Field Management System) is a software tool used at our field to manage connections between the driver station
-laptops and robots practicing on the field. It is developed by FRC Team 254 and is available on their [GitHub](https://github.com/Team254/cheesy-arena).
+# Cheesy Arena
 
-## Team Setup
-The main FMS software runs on a Raspberry Pi 4 that is connected to the main field network switch. The driver stations connect to the FMS via
-the ports installed on each driver station desk. The FMS also connects to the [VH 109 Radio](../hardware/radio.mdx) on the wall above the field.
+Cheesy Arena is the Field Management System (FMS) on our practice field. It was written by
+Team 254 to run whole events, but we use it for one job: **setting up the field network so
+each robot and its Driver Station can talk to each other, and to nothing else.**
 
-The FMS Web Interface is hosted on http://10.0.100.5:8080 and can be accessed from any computer connected to the field management LAN. This network can be
-accessed via the FMS Management Wifi or by plugging into the LAN port on the field network switch. Once you arrive on the web interface, navigate to 
-the **Match Play** menu.
+When you tell Cheesy Arena which team is at which station, it reconfigures the field switch
+and the field access point for that team. Until you do, your robot and your Driver Station
+are on the field but can't see each other.
 
-<img src={fms_start} width="1000"/>
-
-Once you are on the Match Play screen, the team numbers and ports need to be assigned. First, make sure the driver stations have been connected to one
-of the ports on the driver station wall. 
-
-Once the driver stations are connected, configure the field with the following steps:
-1. Enter the team numbers for each port. The blue alliance side of the field is closest to the classrooms. 
-:::warning
-If you do not press enter after editing the last team number, it may not apply the last team you entered.
-:::
-2. Press the button labeled "Substitute Teams" to configure the FMS switch and Radio.
-3. After 30 seconds to a minute, the driver stations should be able to connect to robots on the field.
-
-:::info
-If you do not intend to run a match, the PI can now be powered down to release control of the driver stations back to the on-screen controls.
+:::tip The short version
+1. Open **http://10.0.100.5:8080** on a computer plugged into the field.
+2. Go to **Run → Match Play**.
+3. Click **Start Shop Time**.
+4. Add your team to the station your Driver Station is plugged into.
+5. Enable your robot from your own Driver Station, as you would at home.
 :::
 
-Here is an example of what the UI looks like when configuring a match.
-<img src={fms_setup} width="1000"/>
+## How the field network works
 
-## Running Practice Matches
+Each of the six driver stations (Red 1–3, Blue 1–3) has its own network, called a **VLAN**.
+A VLAN is a private lane: traffic in one lane can't reach another. When a team is put on a
+station, Cheesy Arena joins that station's lane to the team's robot.
 
-If you intend to run practice matches, it is recommended to turn on the field display PI. 
-1. Turn on the projector.
-2. Use the wireless switch in the FMS cabinet to turn on the display PI.
-<img src={fms_disp} width="400"/>
-3. Turn on the speakers to get match sounds to play.
+```mermaid
+flowchart LR
+  DS["Driver Station laptop<br/>on Blue 1"] -- "cable<br/>VLAN 40" --> SW["Field switch"]
+  SW --- AP["Field access point"]
+  AP -. "team Wi-Fi<br/>+ WPA key" .-> R["Robot<br/>10.41.43.2"]
+  CA["Cheesy Arena<br/>10.0.100.5"] == "sets up" ==> SW
+  CA == "sets up" ==> AP
+```
 
-Once the display has been turned on, and the FMS configured using the [team setup](#team-setup) instructions, you can prepare for the match.
-1. Make sure the robots that have been configured in the match have their driver stations and robots connected.
-2. Make sure the robots have been setup for their respective autos. 
-:::danger
-The FMS does not allow the user to disable the autonomous match period. Make sure everyone is aware that autos will run.
+| Station | VLAN | | Station | VLAN |
+| --- | --- | --- | --- | --- |
+| Red 1 | 10 | | Blue 1 | 40 |
+| Red 2 | 20 | | Blue 2 | 50 |
+| Red 3 | 30 | | Blue 3 | 60 |
+
+These are the numbers on the school field's switch. The mobile field uses a router that
+Cheesy Arena sets up the same way, one private network per team.
+
+What this means for you:
+
+- **Your team number must be on the station you are plugged into.** Plugged into Blue 1 but
+  entered on Blue 2 means no connection.
+- **Your robot's address is `10.TE.AM.2`**, the same as everywhere else (team 4143 is
+  `10.41.43.2`).
+- **Your robot radio needs the field's Wi-Fi key for your team** (the WPA key). See
+  [The robot won't connect](#the-robot-wont-connect).
+
+:::info Where Cheesy Arena runs
+We run our own build of Cheesy Arena (it adds Shop Time). At school it runs on the field
+gateway computer; the mobile field kit has its own computer. Both answer at `10.0.100.5`,
+so the address above works on either field.
 :::
-3. When each team / robot is ready, give an audible countdown. When the count hits "GO", press the start match button.
-4. If at any point the match needs to be stopped, select the **Abort Match** button.
-5. Once the match completes, select discard results, then signal reset to re-run the match.
 
+## Open Match Play
 
-## Login Information
-For normal operation, you only need access to the management WiFi or LAN to configure the field.
+Plug your computer into the field (a driver station port, or the field's management Wi-Fi:
+ask a mentor for it) and open
+**http://10.0.100.5:8080**. In the top menu choose **Run → Match Play**.
 
-FMS Management WiFi
-- SSID: MW-FMS-MANAGEMENT
-- PASS: Ask a Mentor
+<img src={menu} alt="The Cheesy Arena top menu with Run open and Match Play outlined" style={{maxWidth:'100%'}} />
 
-For updating the FMS PI:
-- USER: firstmentor
-- PASS: Test.123
+Each station has one row. Reading across a row:
 
-For the Display PI:
-- USER: firstmentor
-- PASS: Test.123
+| Column | Meaning |
+| --- | --- |
+| Team number box | The team on this station |
+| **DS** | The Driver Station laptop is connected to the field |
+| **Rad** | The robot's radio is connected to the field access point |
+| **Rbt** | The Driver Station is talking to the robot |
+| **Byp** | Bypass: the station is left out of a match |
 
-## Troubleshooting
+## Shop Time
 
-If a robot is unable to connect to the field radio, make sure that the radio has been configured correctly. You will need to navigate to
-the FMS reports tab, then select the **WPA Keys** option. This will download a CSV file with each team number and its associated 6GHz WiFi key.
-Once the report has been downloaded, update the WPA keys in accordance with the VH 109 Radio [configuration instructions](../hardware/radio.mdx#configuration).
+Shop Time is how we normally use the field. It is practice with **no match timer**: the
+network is set up, and each team drives its own robot from its own Driver Station.
 
+### Start it
+
+On Match Play, click **Start Shop Time**. It only works when the box at the top says
+**PRE-MATCH**.
+
+<img src={shopStart} alt="The Shop Time panel on Match Play with Start Shop Time outlined" style={{maxWidth:'100%'}} />
+
+A yellow **SHOP TIME — PRACTICE, NOT A MATCH** banner appears on every Cheesy Arena screen
+and the station boxes get a yellow outline.
+
+<img src={shopTime} alt="Match Play during Shop Time: the yellow banner, team 4143 on Blue 1 and team 4423 on Red 1, and the add-a-robot controls" style={{maxWidth:'100%'}} />
+
+### Add or remove a robot
+
+1. In the Shop Time panel, pick the **station** your Driver Station is plugged into.
+2. Pick your **team**.
+3. Click **Add**.
+
+A team that isn't in the list can be typed straight into a yellow station box. To take a
+robot off, pick its station and click **Remove**.
+
+:::caution
+Adding or removing a robot reconnects **every** robot on the field for a few seconds. Tell
+the other teams before you do it, and wait until nobody is driving.
+:::
+
+### Drive
+
+During Shop Time your Driver Station behaves as it does away from the field:
+
+- **Enable** and **Disable** work from your own Driver Station.
+- **Enter** disables. **Spacebar** is the emergency stop.
+- Cheesy Arena **cannot** disable your robot during Shop Time. Stopping it is your job, so
+  keep a hand near the spacebar.
+
+You don't need to restart the Driver Station when Shop Time starts or ends. It switches by
+itself within a few seconds.
+
+### End it
+
+Click **End Shop Time** when the field is done for the day or a timed match is next. The
+banner goes away, and the Driver Stations go back to being controlled by the field.
+
+### Shop Time and Scriptum
+
+Scriptum's **Robot** tab lists the robots that are on stations, and only lets you deploy to
+them **during Shop Time**. If the tab says *The field isn't in Shop Time*, start it here.
+See [Deploying to a real robot](./scriptum/real-robot.mdx).
+
+## Check the network
+
+Every 10 seconds Cheesy Arena checks that it can reach each station's robot, and shows the
+result under the station's row.
+
+| Under the station | Meaning | What to do |
+| --- | --- | --- |
+| ✅ Reachable from the field | Everything works | Nothing |
+| ⏳ Checking, or "On the network, robot still starting" | The roboRIO is still booting | Wait a minute |
+| ❌ Not on the network | The radio isn't connected | See [The robot won't connect](#the-robot-wont-connect) |
+| ⚠️ Answers, but traffic from the field doesn't get through | The switch or access point lost its setup | Click **Re-send network setup** |
+
+<img src={network} alt="The Field network panel on Match Play with Re-send network setup outlined" style={{maxWidth:'100%'}} />
+
+**Re-send network setup** sends the switch and access point their setup again. Every robot
+drops for a few seconds, so warn the other teams first. It works before a match and during
+Shop Time.
+
+## Timed practice match
+
+Use this only when you want the real match clock (auto, then teleop). For everything else,
+use Shop Time.
+
+1. End Shop Time if it is on.
+2. On Match Play, type a team number into each station you're using, then click
+   **Substitute**. The network is set up for those teams; allow up to a minute.
+
+   <img src={matchPlay} alt="Match Play with teams 4143 and 4423 typed into Blue 1 and Red 1 and the Substitute button outlined" style={{maxWidth:'100%'}} />
+
+3. Click the green **Byp** box on every empty station so it is bypassed.
+4. When **DS**, **Rad** and **Rbt** are green for every team, click **Start Match**.
+5. **Abort Match** stops the match and disables every robot at once.
+6. Afterwards click **Discard Results**, then **Signal Reset** to say the field is safe to
+   walk on.
+
+:::caution
+In a timed match the robots run their autonomous routine as soon as the match starts. Make
+sure the field is clear and every team knows which auto they have selected.
+:::
+
+## The team list
+
+**Setup → Team List** holds the teams the field knows about. Add a team by typing its
+number in the box (one per line) and clicking **Add Teams**.
+
+<img src={teamList} alt="The Team List page with four teams and the Import Teams box" style={{maxWidth:'100%'}} />
+
+Each team has its own Wi-Fi key (WPA key) for the field access point. A mentor can see the
+keys in two places:
+
+- **Setup → Team List** shows a *WPA key* column, but only during Shop Time.
+- **Report → WPA Keys** downloads all of them as a CSV file.
+
+:::danger Keep keys and passwords off this site
+WPA keys, the field Wi-Fi password and the field computer logins are not written here,
+because this site is public. Ask a mentor.
+:::
+
+## The robot won't connect
+
+Work down this list:
+
+1. **Is your team on the right station?** The number in the station box must match the
+   port your Driver Station is plugged into.
+2. **Is Rad grey or red?** The robot radio isn't joining the field. It needs the field's
+   WPA key for your team. Get the key from a mentor and follow the radio
+   [configuration instructions](../hardware/radio.mdx#configuration).
+3. **Is DS grey?** Check the Ethernet cable at the station, and that the Driver Station's
+   team number is right.
+4. **Rad is green but Rbt is not?** The roboRIO may still be booting. Wait a minute, then
+   power-cycle the robot.
+5. **A station shows ⚠️?** Click **Re-send network setup**.
+6. **Nothing loads at 10.0.100.5:8080?** Your computer isn't on the field network, or the
+   field computer is off. Ask a mentor.
