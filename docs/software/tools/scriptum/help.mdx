@@ -1,0 +1,78 @@
+---
+title: Warnings and getting help
+description: What the banners mean, how to report a problem, and fixes for common trouble.
+sidebar_position: 10
+---
+
+# Warnings and getting help
+
+## Banners and warnings you might see
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| **Still there?** with a countdown | You haven't typed, clicked or driven for a while. A workspace nobody uses is shut down to save money: by default after 30 minutes, with this warning in the last 5. | Press **Keep working**, or just carry on: any activity resets the clock. |
+| **Your workspace shut down** | The idle time ran out. Your files are saved. | **Start it again**. |
+| **Save your work: Scriptum was updated** (countdown) | Scriptum got an update and your workspace is on the old version, so it restarts when the two minutes run out. | Save your files (**Ctrl+S**). Saved files are kept; unsaved changes are lost. The page goes back to the loading page and reopens on the new version. A running build or simulation gets a few extra minutes. |
+| **Save your work: Scriptum is pausing for maintenance** (countdown) | Mentors switched all MARS/WARS apps to read-only for maintenance. Your workspace stops when the timer runs out. | Save your files. Afterwards Scriptum says **Workspaces are paused** until maintenance is done; your files are safe. |
+| **Scriptum is open in another tab too** | Both tabs share the same files, so loading a lesson or running code in one changes the other. | Close one tab, or press **OK**. |
+| **This lesson was updated** | See [above](./checkpoints.mdx#this-lesson-was-updated). | Keep going, or **Start over…**. |
+| A yellow warning at the top of the Driver Station | An auto was left out of the Auto Chooser. | See [The Auto Chooser warning](./running-your-robot.mdx#the-auto-chooser-warning). |
+
+What counts as activity for the idle timer: typing, clicking or scrolling (in the shell or
+inside the editor), moving a gamepad stick or pressing its buttons, and a build that's
+running. A simulator left running on its own does **not** keep the workspace awake,
+because a robot program never stops by itself. If you're on another tab
+when the warning starts, the Scriptum tab gets an amber dot and its title counts down.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Working
+    Working --> StillThere: idle until the warning time
+    StillThere --> Working: Keep working or any activity
+    StillThere --> ShutDown: countdown reaches 0
+    ShutDown --> WelcomeBack: Start it again
+    WelcomeBack --> Working: Start my workspace
+```
+
+![The Still there? dialog with its countdown and the Keep working button](/img/software/tools/scriptum/idle-warning.png)
+
+![The Save your work: Scriptum was updated banner with its countdown](/img/software/tools/scriptum/update-restart-banner.png)
+
+![The Save your work: Scriptum is pausing for maintenance banner with its snowflake and countdown](/img/software/tools/scriptum/freeze-banner.png)
+
+## Reporting a problem
+
+If Scriptum misbehaves (Start does nothing, the editor goes blank, Dozer says something
+wrong), tell the mentors from inside Scriptum: account menu, **Report a problem**.
+
+1. Pick what it's about: workspace won't start or is slow, code editor, running or the
+   simulator, lesson steps or checks, Dozer guide, AdvantageScope or other tools, real
+   robot, or something else.
+2. Under **What happened?**, say what you were doing and what went wrong.
+3. Add up to three screenshots: **Take a screenshot** (the browser asks once to share this
+   tab), paste one with **Ctrl+V**, or **Attach image**.
+4. Press **Send to mentors**.
+
+Scriptum attaches your workspace's recent logs for you, so you don't have to copy
+anything. Your project files are never attached. A failed robot deploy has its own
+**Report to a mentor** button that fills this in for you.
+
+![The Report a problem dialog with the categories, the description box and the screenshot buttons](/img/software/tools/scriptum/report-problem.png)
+
+## Keyboard shortcuts on a Mac
+
+Lessons and Dozer are written with Windows keys. On a Mac, Scriptum rewrites them in the
+Instructions pane and in Dozer's cards to match what the editor really uses:
+
+| Written | On a Mac you see |
+| --- | --- |
+| `Ctrl+S` (and most `Ctrl` combos) | `⌘ Cmd+S` |
+| `` Ctrl+` `` (terminal), `Ctrl+Tab`, `Ctrl+C` in the terminal | unchanged: these stay Control on a Mac |
+| `Ctrl+Home` / `Ctrl+End` | `⌘ Cmd+↑` / `⌘ Cmd+↓` |
+| `Alt+…` | `⌥ Option+…` |
+| `F2` to rename a file | `Enter` |
+| `F2` to rename a variable, method or class | `fn+F2` |
+| "right-click" | "right-click (two-finger click)" |
+
+A few places outside lesson text (the update banner, the Report a problem dialog) say
+**Ctrl** on every computer: on a Mac, use **⌘ Cmd** there.

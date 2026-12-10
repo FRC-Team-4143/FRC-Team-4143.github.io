@@ -1,0 +1,284 @@
+---
+title: Running your robot
+description: Start the simulator, enable the robot, drive it with a gamepad or the keyboard, and debug your code.
+sidebar_position: 6
+---
+
+# Running your robot
+
+## The write, run, watch loop
+
+Almost every robot lesson is the same loop: change the code, run it in the simulator,
+enable the robot, and watch what it does.
+
+```mermaid
+flowchart LR
+    A["Edit code<br/>in the editor"] --> B["Save<br/>Ctrl+S"]
+    B --> C["Start<br/>in the Driver Station"]
+    C --> D["Robot Code light<br/>turns green"]
+    D --> E["Pick a mode<br/>press Enable"]
+    E --> F["Drive and watch<br/>AdvantageScope or Elastic"]
+    F --> G["Verify<br/>checkpoints"]
+    G --> A
+    F -- "changed something" --> H["Restart<br/>rebuilds with your edits"]
+    H --> D
+```
+
+1. Edit and save your code.
+2. Press **Start** in the Driver Station. The **Robot Code** light goes amber while it
+   builds and green once it's running. Build errors show in **Console Output**.
+3. Choose **Teleop**, **Auto**, **Test** or **Practice**, then press **Enable**.
+4. Drive with a controller or the keyboard and watch AdvantageScope or Elastic.
+5. Changed something? Press **Restart** to rebuild and run again.
+6. Press **Verify** to check your work.
+
+The rest of this page covers each step, including how to drive and how to debug.
+
+:::note
+Use the Driver Station's **Start**, not the WPILib extension's simulate
+command or **Debug** on `Main.java`. Those start a second robot without Scriptum's
+simulator setup, and it fails. To use the debugger, attach to the robot Scriptum is
+already running: see [Debugging robot code](#debugging-robot-code).
+:::
+
+## The parts
+
+```mermaid
+flowchart LR
+    subgraph rail["Icon rail"]
+        direction TB
+        R1["Console"]
+        R2["Practice"]
+        R3["Controls"]
+        R4["Cameras"]
+        R5["Deploy to robot<br/>only if turned on"]
+    end
+    subgraph left["Workbench block"]
+        direction TB
+        L1["Sim Controls<br/>Start, Stop, Restart"]
+        L2["Status lights<br/>Comms, Robot Code, Joysticks"]
+        L3["Enable and Disable"]
+    end
+    subgraph side["Right column"]
+        direction TB
+        M1["Mode<br/>Teleop, Auto, Test, Practice"]
+        M2["Alliance<br/>Blue or Red"]
+    end
+    subgraph panel["Right panel"]
+        P1["Console Output<br/>or Practice, Controls, Cameras"]
+    end
+    rail --- left --- side --- panel
+```
+
+- **Icon rail** (far left): picks what the right panel shows. **Console** is the default.
+  The **Deploy to robot** rocket only appears when real-robot deploys are turned on for
+  you; see [Deploying to a real robot](./real-robot.mdx).
+- **Sim Controls**: **Start**, **Stop** and **Restart** your robot code.
+- **Status lights**: **Comms**, **Robot Code** and **Joysticks**.
+- **Enable / Disable**: the two big buttons.
+- **Mode** and **Alliance**: the column on the right of the block.
+- **Right panel**: **Console Output**, or the Practice, Controls or Cameras tab.
+
+## Running your code: Start, Stop, Restart
+
+| Button | When you can press it | What it does |
+| --- | --- | --- |
+| **Start** | When nothing is running | Builds your project with Gradle and starts the robot program in the simulator. |
+| **Stop** | While it's building, running or stopping | Stops the robot program. |
+| **Restart** | While it's running | Stops the robot, waits until it has really stopped, then builds and starts again with your latest saved edits. Takes a few seconds; about 10 if the debugger has the robot paused. |
+
+Save your files before you press Start or Restart: the build uses what's saved.
+
+### The status lights
+
+| Light | Green | Amber | Red |
+| --- | --- | --- | --- |
+| **Comms** | The Driver Station is talking to the simulated robot. | Reconnecting. | Not connected (nothing running yet, or it dropped). |
+| **Robot Code** | Your robot program is running. | Building or stopping. | Not running, or the build failed. |
+| **Joysticks** | A controller is connected, or keyboard driving is active. | No controller yet, or keyboard mode without focus. | |
+
+**Enable** only works when the robot program is running and Comms is green. If it stays
+greyed out, look at Console Output for a build error.
+
+![The Driver Station ready to enable: Comms and Robot Code green, Enable lit](/img/software/tools/scriptum/driver-station-ready.png)
+
+
+### Console Output
+
+Everything your build and your robot program print appears here: build errors, your
+`System.out.println` lines, and WPILib's messages. The header shows a **Code** pill
+(**Idle**, **Building**, **Running** or **Deploying**) and the line count. **Pause**
+freezes the output so you can read it while new lines keep arriving; **Resume** jumps back
+to live and says how many lines you missed.
+
+## Enabling and modes
+
+```mermaid
+stateDiagram-v2
+    [*] --> Stopped
+    Stopped --> Building: Start
+    Building --> Stopped: build failed
+    Building --> Disabled: robot code running
+    state Running {
+        Disabled --> Enabled: Enable
+        Enabled --> Disabled: Disable or change mode
+    }
+    Running --> Building: Restart
+    Running --> Stopping: Stop
+    Building --> Stopping: Stop
+    Stopping --> Stopped
+```
+
+1. Pick a mode in the **Mode** column: **Teleop** (you drive), **Auto** (your autonomous
+   code drives), **Test**, or **Practice** (a whole match, below).
+2. Pick an **Alliance**: **Blue** or **Red**. You can't change it while the robot is
+   enabled; disable first.
+3. Press **Enable**. The button turns green and says **Enabled**.
+4. Press **Disable** to stop the robot.
+
+Changing the mode while the robot is enabled disables it first, just like the real Driver
+Station. If your controller disconnects, the robot is disabled too.
+
+## Practice mode: a whole match
+
+**Practice** runs a match the way the field does: a countdown (disabled), **Autonomous**
+(enabled in Auto), a short delay (disabled), then **Teleop** (enabled), then finished
+(disabled).
+
+1. Choose **Practice** in the Mode column.
+2. Press **Enable** to start the sequence. The Practice button shows the current phase and
+   the time left.
+3. Press **Disable** to stop at any point.
+
+The **Practice** tab on the icon rail sets the timings and shows the run:
+
+| Setting | Default | What happens |
+| --- | --- | --- |
+| **Countdown** | 3 s | Disabled, before auto starts |
+| **Autonomous** | 15 s | Enabled in Autonomous |
+| **Delay** | 3 s | Disabled, between auto and teleop |
+| **Teleop** | 135 s | Enabled in Teleop |
+
+The defaults match the real Driver Station. Your timings are remembered in this browser. A
+practice run also stops if you change the mode, the robot loses Comms, or something else
+disables it.
+
+![The Practice tab with timings, Practice status and the match time, and the Mode column showing Practice with Teleop and the time left](/img/software/tools/scriptum/practice-tab.png)
+
+
+### Match time and endgame logic
+
+During Practice, `DriverStation.getMatchTime()` in your robot code is the time left in the
+current period, like on a real field: it counts down through Autonomous, then through
+Teleop. It's `-1` during the countdown, the delay, after the match, and whenever you use
+plain Enable (that means "not in a match"). The Practice tab shows the exact number under
+**Match time sent to the robot**.
+
+To test an endgame feature (say a climb that starts with 30 seconds left), set
+**Teleop** to `30`, choose **Practice**, press **Enable**, and log the value, for example
+`SmartDashboard.putNumber("Match time", DriverStation.getMatchTime());` in
+`teleopPeriodic()`. Because `-1` means "not in a match", guard your check:
+`double t = DriverStation.getMatchTime(); if (t >= 0 && t <= 30) { /* endgame */ }`.
+
+### Game data
+
+The **Game data** box on the Practice tab is the game-specific message the field sends
+(read it with `DriverStation.getGameSpecificMessage()`). It's sent in every mode, not just
+Practice. Plain letters, numbers and punctuation, up to 64 characters; the real field
+sends about 3, for example `LRL`.
+
+## Driving: gamepad or keyboard
+
+Open the **Controls** tab on the icon rail. It has two choices and a **Live State**
+picture of a controller that lights up as you press things, so you can check your input
+before you enable.
+
+![The Controls tab with the Controller and Keyboard choices and the Live State controller picture](/img/software/tools/scriptum/controls-tab.png)
+
+
+### A gamepad
+
+1. Plug in an Xbox-style controller (or connect it by Bluetooth) and **press any button**:
+   browsers only show a controller after it's been used.
+2. Choose it in the **Controller** list ("Connect a controller and press any button" until
+   one appears).
+3. The **Joysticks** light turns green. Your robot reads it as joystick port 0, as an
+   `XboxController`.
+
+If the controller disconnects, Scriptum releases it and disables the robot.
+
+### The keyboard
+
+Choose **Keyboard (Xbox Mapping)**. The keyboard then acts as an Xbox controller on port
+0. **Click inside the Driver Station before you drive**: keys only count while the Driver
+Station has focus, so typing in the editor never moves the robot. The tag next to the
+choice says **KEYS ACTIVE** (green) when it's listening and **FOCUS LOST** (red) when it
+isn't. Click away and every key is released. **View mapping** shows this table:
+
+| Keys | Controller |
+| --- | --- |
+| **W A S D** | Left stick up, left, down, right |
+| **Arrow keys** | Right stick up, down, left, right |
+| **Q** / **O** | Left trigger / right trigger |
+| **E** / **U** | Left bumper / right bumper |
+| **K** / **L** / **J** / **I** | A / B / X / Y buttons |
+| **R** / **Y** | Back / Start buttons |
+| **F** / **H** | Left stick click / right stick click |
+| **Z** / **X** / **C** / **V** | POV (D-pad) up / down / left / right |
+
+The keys are the same on a Mac: they're matched by their place on the keyboard, not by
+any shortcut. The keyboard choice is remembered when you reload.
+
+## Picking an autonomous routine
+
+Robot lessons choose their autonomous routine with a `SendableChooser`, the **Auto
+Chooser**. Pick from it in **Elastic** with a ComboBox Chooser widget, choose **Auto** in
+the Mode column, and Enable. See [Elastic](./tools.mdx#elastic).
+
+### The Auto Chooser warning
+
+When the robot starts, it checks every auto (behavior tree) and leaves out of the Auto
+Chooser any that can't load, for example a `FollowPath` step naming a Choreo path that
+doesn't exist. When that happens a yellow warning appears across the top of the Driver
+Station: "*name* isn't in the Auto Chooser. The robot couldn't load it. Fix the problem
+below, then Restart the robot code", with the reason for each one. Fix the tree (in
+[Arbor](./tools.mdx#arbor)) and press **Restart**. The warning clears on the next run, or
+press **OK** to hide it.
+
+![The yellow Auto Chooser warning across the top of the Driver Station](/img/software/tools/scriptum/autos-left-out.png)
+
+## Cameras
+
+The **Cameras** tab lists every camera stream your robot program publishes, the same ones
+a dashboard would show on a real field. That includes simulated PhotonVision cameras
+(raw, processed or both, depending on `enableRawStream` / `enableProcessedStream`) and
+plain `CameraServer` streams. Only streams that are actually sending pictures are listed;
+a new one shows up within a few seconds.
+
+Click a stream to open it in a small floating window. Drag it by its title bar, resize it
+from the bottom-right corner, and open as many as you like. With no robot running the tab
+says "Run your robot code to see its camera streams."
+
+Scriptum can show streams on ports 1181 to 1190, which is where `CameraServer` puts them
+(one port each, from 1181 up), so up to ten streams.
+
+![The Cameras tab before any stream is published](/img/software/tools/scriptum/cameras-tab.png)
+
+## Debugging robot code
+
+You can pause your robot code at a line and look at its variables, using the editor's
+debugger. Attach it to the robot Scriptum is already running:
+
+1. Press **Start** and wait for the **Robot Code** light to turn green.
+2. Set breakpoints by clicking left of the line numbers in the editor.
+3. Open **Run and Debug** in the editor, pick **Debug robot code**, and press the green
+   arrow (or **F5**).
+
+The robot stops at your breakpoints; step, read variables and continue as usual. While
+it's paused it stops sending data, so the Driver Station loses Comms until you continue.
+Click the red square to detach: the robot keeps running. After **Restart**, attach again.
+
+**Debug robot code** is in every project, including imported team repos. Don't press
+**Debug** on `Main.java` or use WPILib's own debug command: they start a second robot
+without the simulator, and it fails. Debugging attaches to code that's already running,
+so it can't stop in `robotInit()`; put your breakpoints in periodic code.

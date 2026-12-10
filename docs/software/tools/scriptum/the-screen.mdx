@@ -1,0 +1,102 @@
+---
+title: The screen
+description: What every part of the Scriptum screen does, and how to show and hide panes.
+sidebar_position: 2
+---
+
+# The screen
+
+## What's on the screen
+
+Once you click **Continue** (or load a lesson) you're in the workbench. This is the layout
+for robot lessons; [console lessons](./lessons.mdx#console-lessons) are simpler.
+
+```mermaid
+flowchart TB
+    subgraph banners["Banners, only when needed"]
+        BN["Maintenance, update restart, other tab, lesson updated"]
+    end
+    subgraph topbar["Top bar"]
+        direction LR
+        T1["Scriptum"] --- T2["Lesson chip<br/>and Verify"] --- T3["Instructions"] --- T4["Pane toggles<br/>Editor, AdvantageScope,<br/>Choreo, Arbor, Elastic,<br/>Driver Station"] --- T5["Dozer"] --- T6["Account menu"]
+    end
+    subgraph workbench["Workbench row"]
+        direction LR
+        W1["Editor<br/>VS Code"] --- W2["Tools column<br/>AdvantageScope, Elastic,<br/>Choreo or Arbor"] --- W3["Instructions<br/>lesson README"]
+    end
+    subgraph ds["Driver Station"]
+        direction LR
+        D1["Icon rail<br/>Console, Practice,<br/>Controls, Cameras, Robot"] --- D2["Sim Controls, status lights,<br/>Enable and Disable, Mode, Alliance"] --- D3["Console Output,<br/>or the tab you picked"]
+    end
+    banners --> topbar --> workbench --> ds
+```
+
+![The Scriptum workbench: top bar, the editor and AdvantageScope panes (shown as labelled stand-ins), and the Driver Station below](/img/software/tools/scriptum/workbench.png)
+
+
+### The top bar
+
+From left to right:
+
+| Part | What it does |
+| --- | --- |
+| **Scriptum** | Just the name. |
+| **Lesson chip** | The lesson you're on (or **No lesson**) and a progress bar such as `3/5`. Click it for **Checkpoints**, **Switch project…** and **Start this lesson over…**. |
+| **Verify** | Beside the chip when the lesson has checkpoints. Checks them all in one click. See [Checkpoints and Verify](./checkpoints.mdx#how-checkpoints-work). |
+| **Instructions** | The red button. Shows or hides the lesson's README beside your code. |
+| **Pane toggles** | Small icons that show or hide each pane: Editor, AdvantageScope, Choreo, Arbor, Elastic and Driver Station. Hover an icon to see its name. |
+| **Dozer** | Opens your tutor. See [Dozer](./dozer.mdx). |
+| **Account menu** | Your initials and name. Holds Legion, Take the tour, Report a problem, Shut down workspace, Light mode / Dark mode and Sign out. |
+
+![The lesson chip menu with Checkpoints, Switch project and Start this lesson over](/img/software/tools/scriptum/lesson-chip-menu.png)
+
+![The account menu with Legion, Take the tour, Report a problem, Shut down workspace, Light mode and Sign out](/img/software/tools/scriptum/account-menu.png)
+
+
+### The editor
+
+The editor is VS Code running in your browser, with Java and WPILib support. You edit
+files, save with **Ctrl+S**, see red squiggles under mistakes, and use the terminal, just
+as on a desktop. Your files live in your workspace in the cloud, not on the computer
+you're using, so you can sign in from another computer and carry on.
+
+### The Driver Station
+
+The strip along the bottom runs your robot code in the simulator and lets you enable and
+drive it, like the real FRC Driver Station. It has its own page:
+[Driver Station and the simulator](./running-your-robot.mdx).
+
+### Resizing
+
+Drag the dividers between panes to make them wider or narrower, and the divider above the
+Driver Station to make it taller. Scriptum remembers the sizes and which panes are open
+for as long as the tab stays open.
+
+## Showing and hiding panes
+
+Each pane toggle in the top bar turns one pane on or off. Showing just one pane makes it
+fill the whole workbench, which is how you get a "full screen" editor or AdvantageScope.
+A new tab starts with the Editor, AdvantageScope and the Driver Station showing.
+
+A few rules keep the screen usable. Whatever you just clicked wins, and anything it
+clashes with turns off:
+
+```mermaid
+flowchart TD
+    A["You click a pane toggle"] --> B{"Would that hide every pane<br/>in the workbench row?"}
+    B -- Yes --> N["Nothing happens:<br/>one pane always stays"]
+    B -- No --> C{"Which pane?"}
+    C -- "Choreo or Arbor" --> D["It shows, and every other tool<br/>turns off"]
+    C -- "AdvantageScope or Elastic" --> E{"Is the Editor showing?"}
+    E -- Yes --> F["Only one of AdvantageScope and Elastic<br/>can show beside the Editor:<br/>the other turns off"]
+    E -- No --> G["AdvantageScope and Elastic<br/>can show side by side"]
+    C -- "Editor, Instructions<br/>or Driver Station" --> H["It turns on or off,<br/>nothing else changes"]
+```
+
+- **Choreo and Arbor always get the tools column to themselves**: their canvases need the
+  width.
+- **AdvantageScope and Elastic share** only while the Editor is hidden. That's the
+  "driving the robot" layout: hide the Editor, show both, and drive.
+- **The Driver Station** is separate. Hiding it gives the workbench the whole height.
+- **Single-tool lessons.** The AdvantageScope, Elastic and Choreo intro lessons only offer
+  their own tool, so the other tool buttons don't appear at all.

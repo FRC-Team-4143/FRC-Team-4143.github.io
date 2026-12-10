@@ -1,0 +1,113 @@
+---
+title: The tool panes
+description: Instructions, AdvantageScope, Elastic, Choreo and Arbor inside Scriptum.
+sidebar_position: 7
+---
+
+# The tool panes
+
+Besides the editor, a robot lesson can show five panes: **Instructions**,
+**AdvantageScope**, **Elastic**, **Choreo** and **Arbor**. Each has a button in the top
+bar; see [Showing and hiding panes](./the-screen.mdx#showing-and-hiding-panes) for
+which ones can share the screen. They all run inside your workspace and work on your own
+project's files, so what you make in them is saved with your code. Switching panes never
+reloads them.
+
+
+| Tool | Use it to | Needs the robot running? | Saves to |
+| --- | --- | --- | --- |
+| Instructions | Read the lesson and your build reports | No | Reads only |
+| AdvantageScope | Graph and replay what the robot does | For live data; logs work without | Reads only |
+| Elastic | Build a driver dashboard, pick the auto | Yes | `src/main/deploy/elastic-layout.json` |
+| Choreo | Draw autonomous paths | No | `src/main/deploy/choreo/` |
+| Arbor | Build the autonomous routine as a behavior tree | For the live view | `src/main/deploy/autos/` |
+
+Lessons that are about one tool (the AdvantageScope, Elastic and Choreo intros) only offer
+that tool.
+
+## Instructions
+
+The **Instructions** button (the red one) opens the Instructions pane, which shows your
+project's Markdown files and HTML reports beside the editor. It's where a lesson's README
+lives.
+
+- **Choose a document…** at the top opens a searchable list of the project's `.md` files
+  and generated HTML reports (`build/reports/**` included, such as test results).
+- **Refresh** reloads the list and the document after you edit a file or run a build.
+- Following a link inside a document can take you to another file; **Back to *file***
+  returns to where you started.
+- Key names in lessons are shown for your computer (Mac or not).
+- A lesson's **CHALLENGE.md** stays hidden until you've finished the lesson.
+
+Documents are shown from your workspace only, so images and scripts from other websites
+don't load in them. In console lessons Instructions is the only pane button there is.
+
+
+
+![The Instructions pane's document picker with its search box and the project's documents](/img/software/tools/scriptum/instructions-picker.png)
+
+## AdvantageScope
+
+AdvantageScope graphs and replays robot data: motor speeds, sensor values, the robot's
+pose on a field. Scriptum runs AdvantageScope Lite in a pane and connects it to your
+simulated robot for you, so once you press **Start** your robot's NetworkTables values
+appear in its sidebar. Drag a value onto a graph or a field view to watch it while you
+drive.
+
+AdvantageScope opens by default in a new tab, and its layout is part of what some
+checkpoints look at (the AdvantageScope lesson asks you to build a particular view).
+
+**Logs.** AdvantageScope's **File > Open Log** lists the `.wpilog` files in your project:
+the logs the simulator writes into `logs/`, and logs copied back from a real robot after a
+deploy (see [Deploying to a real robot](./real-robot.mdx#robot-logs)). The AdvantageScope
+tools lesson has an **Open log in AdvantageScope** button above the pane that loads the
+lesson's log for you.
+
+The official manual: [docs.advantagescope.org](https://docs.advantagescope.org).
+
+## Elastic
+
+Elastic is a driver dashboard, an alternative to AdvantageScope for live values while the
+simulator runs. Add widgets for the values your robot publishes and arrange them as you
+like. Your layout is saved automatically to `src/main/deploy/elastic-layout.json` in your
+project, so it travels with your code and comes back when you return to the lesson.
+
+**Choosing the autonomous routine.** Add a **ComboBox Chooser** widget for your robot's
+Auto Chooser and pick a routine from it. Then choose **Auto** in the Driver Station and
+press **Enable**. (The Driver Station has no auto picker of its own.)
+
+Elastic needs a running robot: press **Start** first.
+
+The official docs: [frc-elastic.gitbook.io](https://frc-elastic.gitbook.io/docs).
+
+## Choreo
+
+Choreo is the path planner: you place waypoints on the field and it works out a fast,
+smooth path your robot can actually drive. Choreo saves into
+`src/main/deploy/choreo/` in your project, which is where your robot code loads paths
+from. Choreo always takes the tools column to itself.
+
+Loading or starting over a lesson reloads Choreo with that lesson's files.
+
+The official guide: [choreo.autos](https://choreo.autos).
+
+## Arbor
+
+Arbor is the behavior-tree editor the team uses for autonomous routines. An auto is a tree of
+steps (follow this path, then run the intake, and so on) saved as XML in
+`src/main/deploy/autos/`. Arbor opens that folder as its project.
+
+- **Build** a routine by dragging nodes from the palette and connecting them.
+- **Watch it run**: while your robot is running an auto, Arbor colours the tree node by
+  node, so you can see which step it's on and which one failed.
+- **Replay** a robot's `.btlog` from the project menu, **Replay a log file**, once an
+  Arbor project is open.
+
+If a tree can't load when the robot starts, the Driver Station tells you which auto was
+left out and why: see [The Auto Chooser warning](./running-your-robot.mdx#the-auto-chooser-warning).
+
+Arbor always takes the tools column to itself.
+
+## More on each tool
+
+For how to use each tool in depth, see the tool's own page: [AdvantageScope](../ad-scope.mdx), [Elastic](../elastic.mdx), [Choreo](../choreo.mdx) and [Arbor](../arbor.mdx).
