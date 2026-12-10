@@ -1,0 +1,105 @@
+---
+title: Getting started
+description: Sign in to Scriptum, start your workspace, take the tour, and shut down when you are done.
+sidebar_position: 1
+---
+
+# Getting started
+
+## Signing in
+
+Scriptum uses **Legion**, the team's roster app, for sign-in. Legion signs you in through
+Slack, so there is no Scriptum password. Signing in to one MARS/WARS app signs you in to
+all of them.
+
+1. Open Scriptum. If you aren't signed in, you land on the sign-in card.
+2. Click **Sign in with Legion** and finish signing in with Slack.
+3. You come back to your own workspace at `/u/<your-name>/`.
+
+![The Scriptum sign-in card with the Sign in with Legion button](/img/software/tools/scriptum/sign-in.png)
+
+
+Workspaces are by invitation. If Legion knows you but you aren't in the `scriptum-user`
+group, Scriptum shows **"You don't have access to Scriptum yet"**. Ask a mentor to add you
+to that group in Legion, then reload the page. If you aren't on the roster at all, ask
+your coach to add you in Legion.
+
+If your Legion sign-in runs out while you're working, a **Signed out** card covers the
+page. **Sign in with Legion** brings you back to the same workspace.
+
+## Starting your workspace
+
+Your workspace is a small computer in the cloud that runs your editor and your simulated
+robot. It costs the team money while it runs, so Scriptum doesn't start it just because a
+tab is open. When it's asleep you see a **Welcome back** page first, asking if you're
+ready to work.
+
+```mermaid
+flowchart TD
+    A["Open Scriptum"] --> B{"Signed in?"}
+    B -- No --> C["Sign in with Legion"] --> B
+    B -- Yes --> D{"In the scriptum-user group?"}
+    D -- No --> E["You don't have access yet<br/>ask a mentor"]
+    D -- Yes --> F{"Workspace running?"}
+    F -- "Asleep" --> G["Welcome back page<br/>Start my workspace"]
+    G --> H["Loading page<br/>Spinning up your workspace"]
+    F -- "Starting" --> H
+    F -- "Shutting down" --> I["Your workspace is shutting down<br/>wait, then Start"]
+    I --> G
+    H -- "didn't start" --> J["Your workspace didn't start<br/>Try again"]
+    J --> H
+    H -- "editor answers" --> K["Welcome screen"]
+    F -- "Running" --> K
+```
+
+- **Welcome back**: click **Start my workspace**.
+- **Spinning up your workspace…**: a loading page with a little robot and a progress bar.
+  It can take a few minutes if a new cloud machine has to boot. The editor opens by itself
+  when it's ready, so you can switch to another tab; the tab title changes to
+  **"● Workspace ready — Scriptum"** when it's done.
+- **Your workspace didn't start**: the reason is shown. Click **Try again**; it usually
+  works the second time. If it doesn't, [report a problem](./help.mdx#reporting-a-problem) or find a
+  mentor.
+- **Your workspace is shutting down**: you (or the idle timer) just stopped it. The page
+  lets you start it again as soon as the shutdown finishes.
+
+![The Welcome back page with the Start my workspace button](/img/software/tools/scriptum/launch-page.png)
+
+![The loading page with the robot animation, a status line and the progress bar](/img/software/tools/scriptum/loading-page.png)
+
+## The welcome screen and the tour
+
+Every time you open your workspace you land on the **welcome screen** first, even if you
+were in the middle of a lesson. It shows:
+
+- where you are ("You're on *lesson*, with 3 of 5 checkpoints passed"), or that your
+  workspace is empty;
+- **Your training**: lessons done, checkpoints passed, time on finished lessons, and when
+  you started training;
+- buttons: **Continue: *lesson name*** (back to the lesson you had open), **Choose a
+  lesson**, and **Take the tour**;
+- a picture of the top bar with a short note on each button.
+
+![The welcome screen with the training panel and the Continue, Choose a lesson and Take the tour buttons](/img/software/tools/scriptum/welcome-screen.png)
+
+
+**The first time you sign in, the tour is required.** Until you finish (or skip) it, the
+lessons stay locked and the welcome screen says "Take a quick tour of the bar above first.
+It unlocks the lessons." The tour points at each button in the top bar, with **Back**,
+**Next** and **Done**. Take it again any time from the account menu: **Take the tour**.
+
+![The guided tour spotlighting the lesson chip with its caption card](/img/software/tools/scriptum/guided-tour.png)
+
+## Shutting down and signing out
+
+When you're done for the day, open the account menu, pick **Shut down workspace**, then
+**Shut down**. Your files are saved and you stay signed in. Starting again later can take
+a few minutes. If you forget, the idle timer does it for you.
+
+**Sign out** signs you out of every MARS/WARS app, not just Scriptum, but doesn't stop
+your workspace; the idle timer does that later. Shut down first if you're finished.
+
+The account menu also switches between **Light mode** and **Dark mode**. The editor and
+the tools keep their own dark theme.
+
+![The Shut down your workspace? dialog with Cancel and Shut down](/img/software/tools/scriptum/shut-down-dialog.png)

@@ -1,0 +1,26 @@
+---
+title: Team projects from GitHub
+description: Open the team robot code in Scriptum and push your changes.
+sidebar_position: 9
+---
+
+# Team projects from GitHub
+
+During build season you'll work on the team's real robot code instead of a lesson. In
+Switch project, under **Import from GitHub**, paste the repository's address (for example
+`https://github.com/team1234/robot-2026`) and confirm. Only public `github.com` HTTPS
+addresses work; SSH addresses are refused.
+
+- An import is a full clone: every branch and the whole history.
+- It stays in **Your imported projects**, so you can **Open** it again later or
+  **Delete** it when you're done. Deleting asks you to type its name, and anything you
+  haven't pushed to GitHub is lost.
+- Importing a repo you already have asks whether to **Open it** or **Re-import fresh**
+  (which throws away changes you haven't pushed).
+
+To push, the workspace has `git` and the GitHub CLI. Sign in once from the editor's
+terminal with `gh auth login`; the sign-in is kept in your workspace. Then commit and push
+from Source Control or the terminal, as on your own computer. **Git is what keeps team
+work safe**: push often.
+
+

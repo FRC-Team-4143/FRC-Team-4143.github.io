@@ -1,0 +1,112 @@
+---
+title: Lessons
+description: Choose a lesson from the roadmap, switch between lessons without losing work, and follow the instructions.
+sidebar_position: 3
+---
+
+# Lessons
+
+## Choosing a lesson
+
+Open **Switch project…** from the lesson chip (or **Choose a lesson** on the welcome
+screen). It's where you pick lessons, open team projects and import from GitHub.
+
+![The Switch project dialog showing the Preseason Roadmap with Dozer at the first stop](/img/software/tools/scriptum/switch-project-roadmap.png)
+
+![The All Lessons view with lesson cards grouped by track](/img/software/tools/scriptum/switch-project-list.png)
+
+
+At the top is an **Up next** card (**Keep going** if you've started it) with one big
+button to start, resume or continue the lesson Scriptum suggests next.
+
+### Preseason Roadmap and All Lessons
+
+The dialog has two views:
+
+- **Preseason Roadmap**: the training as a trail. Unit 0 is the tools, then one unit per
+  robot lesson (the big node at the end of each unit), and **Coding as a Team** (the Git
+  lesson) closes it. The legend marks robot lessons, tools, Java warm-ups (optional),
+  done, and challenge done (gold). Each stop says **Recommended** or **Optional**. Dozer
+  stands by the next stop and says **Start here!** or **Keep going!**. Click a stop to see
+  it and load it. Lessons that aren't on the roadmap (Java Advanced and the like) are
+  listed after the finish line.
+- **All Lessons**: every lesson as a card, grouped by track. Each card has a tag
+  (**Robot**, **Console** or **Git**), a check once you've finished it, and its buttons.
+
+The picker opens on the roadmap until you've finished it, then on All Lessons.
+
+### Locked lessons
+
+Some lessons need others first. A locked card is greyed out, says **Requires** and names
+the lessons to finish first. When you finish a lesson, the celebration screen lists the
+lessons it just unlocked.
+
+If you pick a lesson that has recommended lessons you haven't done, Scriptum asks
+**Before you start *lesson*** and lists them. Open one of those, or press **Continue
+anyway**.
+
+### Switching keeps your work
+
+Switching lessons **saves the lesson you're leaving**. Your work on each lesson is kept and
+is there when you come back: its card then says **Your work is saved**, and its button
+says **Resume** instead of **Load**.
+
+The confirm step says what will happen:
+
+| You picked | Title | What it does |
+| --- | --- | --- |
+| A lesson you haven't started | **Switch projects?** | Loads the lesson from its starter files. Your current work is saved first. |
+| A lesson with saved work | **Resume *lesson*?** | Brings back your work just as you left it. Your current work is saved first. |
+| One of your imported projects | **Open *project*?** | Opens your saved copy of it. Your current work is saved first. |
+| **Start over** on a lesson | **Start *lesson* over?** | Throws your work on that lesson away. See [Starting over](./checkpoints.mdx#starting-over-and-resetting-one-exercise). |
+
+While it loads, the dialog shows **Loading project…** with the steps scrolling by, then
+**Project ready** (press **Done**) or **Something went wrong**. If a load fails part way,
+Scriptum puts your previous project back rather than leaving you with half of each.
+
+:::note
+Saved work is a convenience, not a backup. For real team code, push to GitHub
+(see [team projects](./team-projects.mdx)). If Scriptum is open in two tabs,
+loading a lesson in one switches the other too, and it tells you so.
+:::
+
+## Following a lesson
+
+A lesson's instructions are its README. Click **Instructions** in the top bar to open
+them beside your code. The README walks you through the jobs; the checkpoints check them.
+
+- Pick other documents from the picker at the top of the Instructions pane, and press
+  **Refresh** after you change a file or build a report.
+- Dozer's **See the README** button opens the right part of the README for you.
+- Key names are shown for your computer: a Mac sees **⌘ Cmd** where Windows sees
+  **Ctrl** (see [Keyboard shortcuts on a Mac](./help.mdx#keyboard-shortcuts-on-a-mac)).
+
+More on the pane: [Tools beside the editor](./tools.mdx#instructions).
+
+![The Instructions pane beside the editor, showing a lesson README](/img/software/tools/scriptum/instructions-pane.png)
+
+## Console lessons
+
+**Console** lessons (the Java warm-ups) are plain Java programs, not robots. They look
+different:
+
+- There's no Driver Station and no tool panes; the editor fills the screen.
+- The top bar has **Instructions** but no pane toggles.
+- A line under the editor says **"Run this lesson from the editor's Run button (▷
+  top-right of the file)."** Output appears in the editor's terminal.
+- Checkpoints and Dozer work just as in robot lessons.
+
+![A console lesson: the editor and Instructions with no Driver Station, and the Run hint under the editor](/img/software/tools/scriptum/console-lesson.png)
+
+
+The AdvantageScope tools lesson is a special case: a console lesson that shows
+AdvantageScope with an **Open log in AdvantageScope** button, so you can study a saved log
+without running a robot.
+
+## The Git lesson
+
+The Git lesson closes the roadmap. Like a console lesson it has no Driver Station. It has
+eight small practice repositories, one per exercise, and you work in the editor's
+**Source Control** view. The picker at the bottom left of the status bar chooses which
+repository you're working in, and the Source Control panel follows it. If you break an
+exercise, use **Reset this exercise** on its checkpoint.

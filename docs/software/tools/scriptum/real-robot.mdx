@@ -1,0 +1,151 @@
+---
+title: Deploying to a real robot
+description: Join a robot on the field, send your code to it, and get its logs back.
+sidebar_position: 8
+---
+
+# Deploying to a real robot
+
+In the shop you can put the code you wrote in Scriptum onto a real robot, from the same
+browser tab.
+
+:::note
+The **Deploy to robot** tab (a rocket on the Driver Station's icon rail) only
+appears when robot deploys are turned on for you. If you don't see the rocket, it isn't on for you yet.
+:::
+
+## How it works
+
+The robots sit on the shop's field network, which the internet can't reach. A computer
+in the shop, the **Field Gateway**, is on both networks. It connects out to Scriptum, and
+when you press **DEPLOY** it downloads your project, builds it and copies it to the
+robot's roboRIO with the normal WPILib deploy.
+
+Each robot has a line. The person at the front **holds** the robot: only they can deploy
+to it, as often as they like, until they **release** it. Then it passes to the next person
+in line.
+
+```mermaid
+sequenceDiagram
+    participant You as You in Scriptum
+    participant S as Scriptum
+    participant G as Field Gateway in the shop
+    participant R as Robot roboRIO
+    You->>S: JOIN a robot
+    S-->>You: You're number 2 in line
+    S-->>You: It's your turn on Team 4143
+    You->>S: DEPLOY
+    S->>S: Stop your simulator and package the project
+    S->>G: Here is a deploy for Team 4143
+    G->>S: Download the package
+    G->>G: Check it, unpack it, check you hold the robot
+    G->>G: Build with Gradle
+    G->>R: Find the roboRIO, copy the code, restart robot code
+    G-->>S: Each step as it happens
+    S-->>You: Deployed. Enable it from the shop's driver station
+    You->>S: RELEASE
+    G->>R: Copy new robot logs
+    G->>S: Upload logs
+    S-->>You: Robot logs added to logs in this lesson
+```
+
+## Step by step
+
+1. Open the **Deploy to robot** tab (the rocket). The panel lists **ROBOTS ON THE FIELD**,
+   each with its station (for example `B2` or `R1`, or `TEST` for a test robot), its team
+   number, who has it (or **Free**) and who's **Waiting**.
+2. Press **JOIN** on the robot you want. If it's free, it's yours straight away;
+   otherwise you're in line and see **You're #2**. You can hold or wait for one robot at a
+   time. **LEAVE** gets you out of the line.
+3. Keep coding and using the simulator while you wait. When it's your turn a message pops
+   up: **It's your turn on Team *N***, as long as the Driver Station is showing. While a
+   robot is yours, the rocket has a red dot whenever another tab is open.
+4. Your robot moves to the top, marked **YOURS**. Press **DEPLOY**. The ten steps tick off
+   in a strip in your robot's box, and the build output streams into **Console Output**,
+   marked **Field Gateway** (it's the gateway's output, not your robot program's).
+5. When it says **Deployed. Your code is on the robot; enable it from the shop's driver
+   station.**, enable and drive it with the shop's real Driver Station, not Scriptum's.
+6. Change something and press **DEPLOY** again as often as you need.
+7. **RELEASE** the robot when you're done. While it's yours nobody else can use it.
+
+DEPLOY stops your simulator first, so the project's files stop changing while they're
+packaged. Press **Start** again when you want the simulator back.
+
+![The Robot tab after a deploy: the robot marked YOURS, all ten steps ticked, and Field Gateway output in Console Output](/img/software/tools/scriptum/robot-tab-deployed.png)
+
+
+![The Robot tab during Shop Time: the Field Gateway online and two field robots free to join](/img/software/tools/scriptum/field-robots-shop-time.png)
+
+
+### The lights
+
+The Robot tab's header has three lights. Hover one for its meaning.
+
+| Light | Green | Amber | Red |
+| --- | --- | --- | --- |
+| **Field Gateway online / offline** | The shop computer is connected, so you can deploy. | Not connected right now. | |
+| **Field link** | Your robot answers on the field network. | | It doesn't (it's off, or not on the field network). Grey: not checked yet. |
+| **Deploying** | Your last deploy finished. | A deploy is running. | It stopped; your robot's box says why. |
+
+Robots you don't hold show their own network status, so you can tell before you join
+whether a robot is reachable.
+
+## The deploy steps
+
+Every deploy goes through the same ten steps. If one fails, the strip names it, and an
+error card says where the problem is, what it means and who can fix it.
+
+```mermaid
+flowchart LR
+    S1["1 Package<br/>the project"] --> S2["2 Send to the<br/>Field Gateway"] --> S3["3 Download"] --> S4["4 Check the file<br/>is intact"] --> S5["5 Unpack"]
+    S5 --> S6["6 Check<br/>the hold"] --> S7["7 Build<br/>Gradle"] --> S8["8 Find<br/>the roboRIO"] --> S9["9 Copy to<br/>the roboRIO"] --> S10["10 Restart the<br/>robot code"]
+```
+
+| Step | Where it happens |
+| --- | --- |
+| 1. Package the project | Scriptum |
+| 2. Send to the Field Gateway | The internet |
+| 3. Download, 4. Check the file is intact, 5. Unpack, 6. Check the hold | The gateway |
+| 7. Build (Gradle) | The gateway, running Gradle on your code |
+| 8. Find the roboRIO | The field network |
+| 9. Copy to the roboRIO, 10. Restart the robot code | The roboRIO |
+
+Two failures you can usually fix yourself: a **Build** failure means your code doesn't
+compile (read Console Output, fix it, and check with **Start** in the simulator), and a
+**Find the roboRIO** failure means the robot is off or not on the field network (the
+**Field link** light is red). For the rest, follow the error card or find a mentor.
+
+A failed deploy's error card has **Report to a mentor**, which opens
+[Report a problem](./help.mdx#reporting-a-problem) with the error already
+filled in.
+
+## Shop Time and field robots
+
+Robots come from two places:
+
+- **Field robots**: the robots a mentor has put on stations in the field's Cheesy Arena.
+  They only get your code during **Shop Time**. When the field isn't in Shop Time, the tab
+  says **The field isn't in Shop Time**: ask a mentor to start it in Cheesy Arena (Match
+  Play, then Start Shop Time).
+- **Test robots**: robots a mentor added on Admin, Robots. They work whether or not it's
+  Shop Time.
+
+If the gateway can't read Cheesy Arena, the tab says **Scriptum can't see the field right
+now**; field robots stay listed for 30 seconds, then disappear until it's back. Tell a
+mentor.
+
+![The Robot tab outside Shop Time, with the notice and a robot-logs message](/img/software/tools/scriptum/field-robots-not-shop-time.png)
+
+
+A turn can also be ended for you: by a mentor (**An admin released your hold on Team
+*N***) or by the field. That message stays on screen until you close it, so you don't miss
+it. Join the line again if you still need the robot.
+
+## Robot logs
+
+When you release a robot, the gateway copies the new `.wpilog` and `.btlog` files the
+robot recorded during your turn into `logs/` in the lesson you deployed from, in a folder
+named like `logs/11-08_1735-team4143`. A message tells you when they arrive ("1 robot log
+from Team 4143 added"). Open the `.wpilog` in AdvantageScope (**File > Open Log**) and the
+`.btlog` in Arbor (project menu, **Replay a log file**). See
+[Tools beside the editor](./tools.mdx).

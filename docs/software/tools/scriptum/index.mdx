@@ -1,0 +1,102 @@
+---
+title: Scriptum
+description: How to use Scriptum, the team's browser-based robot IDE, for the training lessons.
+hide_table_of_contents: false
+sidebar_position: 0
+---
+
+import workspace from '@site/static/img/software/tools/scriptum/workspace.png';
+
+# Scriptum
+
+Scriptum ([scriptum.marswars.org](https://scriptum.marswars.org)) is the team's **robot IDE in your browser**. You write Java,
+click **Start**, and a simulated robot runs your code while you drive it and watch its data. There is nothing to install,
+and your work follows you to any computer. Every training lesson after the tools session is done in Scriptum, and its
+**Verify** button checks your work.
+
+<img src={workspace} width="900" alt="Scriptum with the editor on the left, AdvantageScope on the right and the Driver Station along the bottom"/>
+
+:::tip Training path
+The [training sessions](../../training/index.mdx) tell you which Scriptum lesson to open. Each lesson has instructions with the steps,
+a **session plan** for the 3 hours, and a short **Java you will learn** section that explains each new idea right before you use it.
+:::
+
+:::note You need a computer
+Scriptum needs a laptop, desktop or Chromebook. On a phone or tablet it says "Scriptum needs a computer" and won't start.
+:::
+
+---
+
+## Your first five minutes
+
+1. Go to [scriptum.marswars.org](https://scriptum.marswars.org) and click **Sign in with Legion**. It's the same team account as the other team apps.
+2. Click **Start my workspace** and wait for it to load. The first start of the day can take a few minutes.
+3. Take the short **tour** of the top bar. It unlocks the lessons.
+4. Click **Choose a lesson** and start the one Dozer is standing next to.
+5. Click **Instructions** (the red button) and follow the steps. Click **Verify** to check your work.
+
+Stuck? Click **Dozer** in the top bar. He's your tutor, and he can walk you through the lesson on your own screen.
+
+---
+
+## How a robot lesson goes
+
+Almost every robot lesson is the same loop: change the code, run it, enable the robot, and watch what it does.
+
+```mermaid
+flowchart LR
+    A["Edit your code"] --> B["Save<br/>Ctrl+S"]
+    B --> C["Start<br/>in the Driver Station"]
+    C --> D["Robot Code light<br/>turns green"]
+    D --> E["Pick a mode<br/>and Enable"]
+    E --> F["Drive and watch<br/>the data"]
+    F --> G["Verify"]
+    G --> A
+```
+
+:::warning Use the Driver Station, not the WPILib buttons
+The WPILib extension in the editor has its own simulate button. **Do not use it here.** Click **Start** in the Driver Station at the bottom
+of the page. Only that sets up the simulation the way Scriptum expects.
+:::
+
+---
+
+## Find what you need
+
+| I want to... | Read |
+| --- | --- |
+| Sign in, start my workspace, or shut it down | [Getting started](./getting-started.mdx) |
+| Know what a button or pane does | [The screen](./the-screen.mdx) |
+| Pick a lesson, switch lessons, or come back to one | [Lessons](./lessons.mdx) |
+| Check my work, finish a lesson, or start one over | [Checkpoints and Verify](./checkpoints.mdx) |
+| Get help from the tutor | [Dozer, your tutor](./dozer.mdx) |
+| Run, enable and drive the simulated robot | [Running your robot](./running-your-robot.mdx) |
+| Read the instructions or watch my robot's data | [The tool panes](./tools.mdx) |
+| Put my code on a real robot in the shop | [Deploying to a real robot](./real-robot.mdx) |
+| Work on the team's robot code from GitHub | [Team projects from GitHub](./team-projects.mdx) |
+| Understand a warning, or report something broken | [Warnings and getting help](./help.mdx) |
+
+---
+
+## Quick fixes
+
+| Problem | Try this |
+| --- | --- |
+| The build fails | Read the first `error:` line in **Console Output**. Fix that one first. A missing `;`, a typo, or a missing `import` are the usual causes. |
+| **Comms** or **Robot Code** never turns green | Click **Stop**, then **Start** again. If the console shows a build error, fix it first. |
+| **Enable** is greyed out | The robot code isn't running yet. Click **Start** and wait for **Robot Code** to turn green. |
+| The robot does not move | Check the mode, make sure you clicked **Enable**, and open the **Controls** tab to check a controller or the keyboard is chosen. |
+| A "watch the robot" checkpoint fails | Click **Restart**, repeat the action, and Verify again. Verify checks your latest run. |
+| A pane says "Not enough space" | Turn off another tool in the top bar, or drag the dividers. |
+| You broke the project | Lesson chip, **Start this lesson over…**. It can't be undone. |
+| **Still there?** popped up | Click **Keep working**. A workspace nobody is using shuts down to save money; your files are kept. |
+| Something in Scriptum itself is broken | Account menu, **Report a problem**. See [Warnings and getting help](./help.mdx#reporting-a-problem). |
+
+Still stuck? Ask Dozer, then ask a mentor.
+
+---
+
+## Related
+
+- [Training sessions](../../training/index.mdx)
+- [AdvantageScope](../ad-scope.mdx), [Elastic](../elastic.mdx), [Choreo](../choreo.mdx), [Arbor](../arbor.mdx), [Driver Station](../driver-station.mdx)
