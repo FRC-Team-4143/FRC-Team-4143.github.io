@@ -12,4 +12,5 @@ export default {
   8: {name: 'Computer Vision', dark: '1Zg-g3rnQUHdOZYDrA3y7wi7wKJARXKMIgPF2eJeex3k', light: '1yrcQuk8gNZMlMMnAoO7KXXFJ1SyNnr4wdmW-KcVFFDU'},
   9: {name: 'Autonomous', dark: '1NaT6Gd7z4Mram3wj0j9IT0zeq2B7TZWkF1N4RQsRUqk', light: '1H9vciYPywkshXrjifBqalwWzx3CepTqAPRAtNHYMeQU'},
   10: {name: 'Coding as a Team', dark: '1SKcalqvKF8nqpPIVx-6KpP-MdFBUIU4ZrUs-46N1bO0', light: '1A8Rj1tRmtjrlnFi_J_9rs0SIx5VhPrOAdz6jGQfoTqs'},
+  11: {name: 'Games Through the Years', dark: '13fnbZPyY7pZay4d-8PZTmZNdcEMc_DPdz1U7LA7wD_I', light: '1Wy8yMOuSr7x6Vd9VXo7cqpkM32sczhXDYG0Z2KK-Vd8'},
 };
